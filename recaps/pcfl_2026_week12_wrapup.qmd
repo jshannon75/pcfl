@@ -48,9 +48,10 @@ It's hard to believe, y'all, but there are only FOUR more weeks left in the regu
 
 ## Week `r week_sel` Headlines
 
-* Another week, another shootout! (But the result is flipped.)
-* The last playoff spot is officially up for grabs
-* Can the Sharks sink the Seniors' hot streak?
+* *The Henry's were definitely cooking this week.
+* Playoff odds go to 100% for our top 3 teams
+* The hunt for the last playoff spot continues
+* Richard vs Evan is this week's key matchup
 
 ## Last week's games
 
