@@ -19,3 +19,4 @@ format:
 * Week 10: [Link to the recap](https://jshannon75.github.io/pcfl/recaps/pcfl_2026_week10_wrapup.html)
 * Week 11: [Link to the recap](https://jshannon75.github.io/pcfl/recaps/pcfl_2026_week11_wrapup.html)
 * Week 12: [Link to the recap](https://jshannon75.github.io/pcfl/recaps/pcfl_2026_week12_wrapup.html)
+* Week 13: [Link to the recap](https://jshannon75.github.io/pcfl/recaps/pcfl_2026_week13_wrapup.html)
