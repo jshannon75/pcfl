@@ -21,3 +21,4 @@ format:
 * Week 12: [Link to the recap](https://jshannon75.github.io/pcfl/recaps/pcfl_2026_week12_wrapup.html)
 * Week 13: [Link to the recap](https://jshannon75.github.io/pcfl/recaps/pcfl_2026_week13_wrapup.html)
 * Week 14: [Link to the recap](https://jshannon75.github.io/pcfl/recaps/pcfl_2026_week14_wrapup.html)
+* Week 15: [Link to the recap](https://jshannon75.github.io/pcfl/recaps/pcfl_2026_week15_wrapup.html)

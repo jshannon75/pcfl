@@ -1,0 +1,172 @@
+---
+title: "**PCFL 2026: Week 15 wrap-up**"
+format:
+  html:
+    toc: true
+    toc-location: left
+    toc-depth: 4
+    theme: united
+editor: source
+execute:
+  echo: true
+  warning: false
+  message: false
+editor_options: 
+  chunk_output_type: console
+---
+
+```{r setup}
+#| include: false
+library(tidyverse)
+library(knitr)
+library(lubridate)
+library(svglite)
+library(kableExtra)
+library(showtext)
+
+setwd(here::here())
+
+#font_add_google("IBM Plex Sans", "ibm")
+extrafont::loadfonts()
+week_sel=15
+
+pretty_table <- function(x){
+  kable(x) %>%
+    kable_styling(
+      bootstrap_options = c("striped","hover"),
+      full_width = FALSE,
+      position = "left"
+    )
+}
+
+source("scripts/league_data.R")
+```
+
+[See all the recaps for the 2026 season](https://jshannon75.github.io/pcfl/)
+
+And that's a wrap! The 2026 regular season is now concluded. Nice work, all.
+
+## Week `r week_sel` Headlines
+
+* Playoff schedule is set!
+* Hobbits win! (for bench points...)
+* Who is Tetairoa McMillan?!
+* Henry's leaves a small army on the bench...and still dominates
+* Good drafting >>>>> waiver mastery
+
+## Last week's games
+
+```{r}
+#| echo: false
+pretty_table(lastweek_results)
+```
+
+The Jaheims (Evan) needed just one point for that playoff spot. They did all that and more, racking up the second highest point total of the week. Congratulations, Evan.
+
+## Best performances
+
+### Best players overall
+Here's last week's **10 best performing players.** 
+
+```{r}
+#| echo: false
+pretty_table(top_n(starters,10,Points) %>%
+        arrange(-Points))
+```
+
+I have honestly never heard of Tetairoa McMillan. 
+
+### Best bench
+Who won the **best scoring bench** award last week?
+
+```{r}
+#| echo: false
+pretty_table(starter_benchteam %>% 
+        arrange(-`Bench points`) %>%
+  rename(Team=`PCFL Team`))
+```
+
+#### Season bench standings
+
+```{r}
+#| eval: true
+#| echo: false
+pretty_table(starter_benchteam_all %>%
+         arrange(-`Bench points`) %>%
+ rename(Team=name))
+```
+
+He may have had a VERY disappointing regular season, but the Hobbits (Scott) can at least claim the bench trophy! Beating out annual favorite Sarah is an accomplishment worth celebrating.
+
+### Waiver masters
+
+I've tallied the players picked up by each team since the draft and the points they've contributed as starters. Here's where those stand.
+
+```{r}
+#| echo: false
+pretty_table(roster_pickup %>%
+        select(-abbrev) %>%
+        rename(Team=name,Points=draftpoints,
+               Transactions=draft_num) %>%
+        mutate(`Points/transaction`=round(Points/Transactions,1)) %>%
+
+        arrange(-Points)) 
+```
+
+Sasquatch (Robbie) and the Jaheims are the two winners here, with the most overall points and most points per transaction respectively.
+
+### Recapping the draft
+Here's the amount of points drafted players have contributed to each team as starters.
+
+```{r}
+#| echo: false
+pretty_table(roster_draft %>% 
+         select(-abbrev) %>%
+        rename(Team=name,Points=draftpoints) %>% 
+        arrange(-Points))
+```
+
+Three of the four top teams here are in the playoffs. The draft matters.
+
+### Best team performances 
+
+Here's a list of the **top five scoring performances** so far this season.
+
+```{r}
+#| echo: false
+pretty_table(toppoints %>%
+        arrange(-Score))
+```
+
+## Looking ahead
+
+### League standings
+
+Our league standings are a little unusual. We rank teams based on points, kinda like hockey. There are two ways to get points:
+
+* Win your weekly matchup (1 point)
+* Finish in the top six point scorers (1 point)
+
+```{r}
+#| echo: false
+pretty_table(standings)
+```
+
+In the end, this wasn't all that close. The Sharks, Henry's, Captain, and Jaheims all comfortably made the playoffs. The Sharks end the season with the Commisioner's Trophy for the most points scored.
+
+The Hobbits and GOAT (Jacob) had seasons they'd prefer to forget. Maybe next year!
+
+### This week's PLAYOFF matchups
+
+Based on those final standings, here's the playoff matchups:
+
+**Championship bracket**
+* Sharks (1) vs. Jaheims (4)
+* Henry's (2) vs. Captain (3)
+
+**Consolation bracket**
+* Pigskin (5) vs. Seniors (6)
+* Sasquatch (7) vs. Peanuts (8)
+* GOAT (9) vs. Hobbits (10)
+
+Good luck, y'all! Thanks for a great season.
